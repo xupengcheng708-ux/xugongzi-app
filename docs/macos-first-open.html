@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>装完工具包打不开？— 许公子的工具包</title>
+  <meta name="description" content="macOS 拦了未签名 App，3 种方法解决（建议第 1 种右键打开）">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --border: #e5e5ea;
+      --text: #1d1d1f;
+      --muted: #86868b;
+      --accent: #007aff;
+      --accent-dark: #0062cc;
+      --accent-soft: rgba(0,122,255,0.08);
+      --warn: #ff9500;
+      --warn-bg: #fff4e5;
+      --warn-text: #b65300;
+      --danger: #ff3b30;
+      --danger-bg: #ffe5e0;
+      --danger-text: #c0291c;
+      --success: #34c759;
+      --tip-bg: #e8f5ff;
+      --code-bg: #1d1d1f;
+      --code-text: #e8e8ea;
+      --kbd-bg: #f0f0f3;
+      --kbd-border: #d8d8dc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 36px 80px;
+    }
+
+    /* ============ Hero ============ */
+    .hero {
+      text-align: center;
+      padding: 36px 24px 32px;
+      background: linear-gradient(180deg, rgba(0,122,255,0.07) 0%, transparent 100%);
+      border-radius: 16px;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--accent);
+      background: rgba(0,122,255,0.1);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .hero-title {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 auto;
+      max-width: 520px;
+    }
+    .hero-brand {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hero-brand .dot { color: #d2d2d7; margin: 0 6px; }
+
+    /* ============ Section ============ */
+    .section {
+      margin: 40px 0 16px;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      letter-spacing: -0.2px;
+    }
+    .section-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    /* ============ macOS dialog mockup ============ */
+    .dialog {
+      background: #ececec;
+      border: 1px solid #d2d2d7;
+      border-radius: 14px;
+      padding: 28px 30px 22px;
+      max-width: 380px;
+      margin: 0 auto;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.06);
+      text-align: center;
+    }
+    .dialog-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #ffcc00 0%, #ff9500 100%);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(255,149,0,0.35);
+    }
+    .dialog-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: #1d1d1f;
+    }
+    .dialog-body {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #3a3a3c;
+      margin: 0 0 18px;
+    }
+    .dialog-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+    .dialog-btn {
+      flex: 1;
+      max-width: 130px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid #c7c7cc;
+      background: #fafafa;
+      color: #1d1d1f;
+    }
+    .dialog-btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .reason {
+      margin-top: 22px;
+      padding: 16px 20px;
+      background: var(--tip-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .reason b { color: var(--accent); }
+
+    /* ============ Method cards ============ */
+    .method {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .method.recommend {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .method-badge {
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+    .method-head {
+      display: flex;
+      gap: 14px;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .method-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+      align-self: center;
+    }
+    .method-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      flex: 1;
+    }
+    .method-tag {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .method-tag.warn { color: var(--warn-text); }
+    .method-tag.adv { color: var(--danger-text); }
+    .method-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 16px 48px;
+    }
+    .method-steps {
+      list-style: none;
+      counter-reset: step;
+      padding: 0;
+      margin: 0 0 0 48px;
+    }
+    .method-steps li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .method-steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #f0f0f3;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    kbd {
+      display: inline-block;
+      background: var(--kbd-bg);
+      border: 1px solid var(--kbd-border);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-family: -apple-system, "SF Pro Text", "PingFang SC", sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+      margin: 0 1px;
+      white-space: nowrap;
+    }
+    kbd.accent {
+      background: var(--accent-soft);
+      border-color: rgba(0,122,255,0.3);
+      color: var(--accent);
+    }
+
+    /* ============ ASCII shot ============ */
+    .ascii-shot {
+      background: #1d1d1f;
+      color: #e8e8ea;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 14px 0 4px 48px;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+      font-size: 11.5px;
+      line-height: 1.55;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .ascii-shot .accent { color: #64b5ff; font-weight: 600; }
+    .ascii-shot .success { color: #6ee287; font-weight: 600; }
+    .ascii-shot .warn { color: #ffb84d; font-weight: 600; }
+    .ascii-shot .muted { color: #6e6e73; }
+
+    /* ============ Cmd box ============ */
+    .cmd-box {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0 4px 48px;
+      align-items: stretch;
+      flex-wrap: wrap;
+    }
+    .cmd-box code {
+      flex: 1;
+      min-width: 0;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 11px 14px;
+      border-radius: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+    }
+    .copy-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .copy-btn:hover { background: var(--accent-dark); }
+    .copy-btn.copied { background: var(--success); }
+
+    .method-note {
+      margin: 14px 0 0 48px;
+      padding: 12px 14px;
+      background: var(--warn-bg);
+      border-left: 3px solid var(--warn);
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--warn-text);
+    }
+
+    /* ============ FAQ ============ */
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      padding: 16px 20px;
+      cursor: pointer;
+    }
+    details summary {
+      font-weight: 600;
+      font-size: 14.5px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details summary::after {
+      content: "+";
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    details[open] summary::after { content: "−"; }
+    details > div {
+      margin: 12px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid #ececec;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    details code {
+      background: #f0f0f3;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 12px;
+    }
+    details a { color: var(--accent); text-decoration: none; }
+    details a:hover { text-decoration: underline; }
+
+    /* ============ CTA / Footer ============ */
+    .cta {
+      margin-top: 44px;
+      padding: 30px 28px;
+      background: linear-gradient(135deg, rgba(0,122,255,0.08) 0%, rgba(0,122,255,0.02) 100%);
+      border: 1px solid rgba(0,122,255,0.15);
+      border-radius: 14px;
+      text-align: center;
+    }
+    .cta-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+    .cta-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .footer a { color: var(--accent); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    .footer .dot { color: #d2d2d7; margin: 0 6px; }
+
+    /* ============ Responsive ============ */
+    @media (max-width: 600px) {
+      .container { padding: 36px 18px 60px; }
+      .hero { padding: 28px 16px 24px; }
+      .hero-title { font-size: 26px; }
+      .hero-sub { font-size: 14px; }
+      .method { padding: 22px 18px; }
+      .method-desc, .method-steps, .ascii-shot, .cmd-box, .method-note { margin-left: 0; }
+      .ascii-shot { font-size: 10.5px; padding: 12px 14px; }
+      .dialog { padding: 22px 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ============ HERO ============ -->
+    <div class="hero">
+      <span class="hero-eyebrow">macOS 首次打开</span>
+      <h1 class="hero-title">装完工具包打不开？</h1>
+      <p class="hero-sub">macOS 拦了未签名 App，3 种方法解决（建议第 1 种最简单）。一次性操作，之后双击直开。</p>
+      <div class="hero-brand">
+        出品方 · 俗人金鳞🦄Monk <span class="dot">·</span> 抖音号 MONKKKK
+      </div>
+    </div>
+
+    <!-- ============ 现象 ============ -->
+    <div class="section">
+      <h2 class="section-title">你看到的弹窗大概长这样</h2>
+      <p class="section-sub">双击 App 后系统会拦一下，按「移到废纸篓」就前功尽弃了——别动它，往下看。</p>
+
+      <div class="dialog" role="img" aria-label="macOS 拦截弹窗示意">
+        <div class="dialog-icon">!</div>
+        <p class="dialog-title">无法打开"许公子的工具包"</p>
+        <p class="dialog-body">
+          Apple 无法验证"许公子的工具包"<br/>
+          是否包含可能危害您的 Mac 或<br/>
+          泄露隐私的恶意软件。
+        </p>
+        <div class="dialog-actions">
+          <button class="dialog-btn">移到废纸篓</button>
+          <button class="dialog-btn primary">完成</button>
+        </div>
+      </div>
+
+      <div class="reason">
+        <b>不是病毒，是 macOS 拦截未公证的开发者 App。</b>
+        许公子的工具包<b>开源 + 本地运行</b>（4 MB 不到、不联网、不上传任何数据），可以放心。Apple 公证一年 $99，许公子还没掏这笔钱而已。
+      </div>
+    </div>
+
+    <!-- ============ 方法 1 ============ -->
+    <div class="section">
+      <h2 class="section-title">3 种解决方法</h2>
+      <p class="section-sub">从最简单到最硬核排序。99% 的学员第 1 种就能搞定。</p>
+
+      <div class="method recommend">
+        <span class="method-badge">推荐</span>
+        <div class="method-head">
+          <span class="method-num">1</span>
+          <h3 class="method-title">右键打开</h3>
+          <span class="method-tag">最简单 · 30 秒</span>
+        </div>
+        <p class="method-desc">绕开 Gatekeeper 的标准方法，Apple 官方认可。</p>
+        <ol class="method-steps">
+          <li>打开 <kbd>访达</kbd>，左边栏点 <kbd>应用程序</kbd></li>
+          <li>找到 <kbd>许公子的工具包</kbd>，<b>按住 <kbd class="accent">Control</kbd> 点击</b>它（或者直接右键）</li>
+          <li>在弹出的菜单里选 <kbd>打开</kbd></li>
+          <li>这次弹窗会多一个 <kbd class="accent">打开</kbd> 按钮 —— 点它</li>
+          <li>输入开机密码 → App 启动 ✓</li>
+        </ol>
+        <div class="ascii-shot">访达 → 应用程序
+  └─ 许公子的工具包.app  <span class="muted">← 右键这里</span>
+
+     <span class="accent">右键菜单</span>
+     ┌─────────────────────┐
+     │ <span class="success">打开</span>            ← 点这个
+     │ 显示包内容
+     │ 移到废纸篓
+     │ 获取信息
+     └─────────────────────┘
+
+     <span class="warn">弹窗（这次不一样了！）</span>
+     ┌─────────────────────────────┐
+     │ macOS 无法验证开发者…
+     │
+     │  [ 移到废纸篓 ]  [ 取消 ]  [<span class="success"> 打开 </span>]
+     │                              <span class="success">↑ 点这个</span>
+     └─────────────────────────────┘</div>
+      </div>
+
+      <!-- ============ 方法 2 ============ -->
+      <div class="method">
+        <div class="method-head">
+          <span class="method-num">2</span>
+          <h3 class="method-title">系统设置允许</h3>
+          <span class="method-tag warn">备选 · 1 分钟</span>
+        </div>
+        <p class="method-desc">先双击被拦了再去系统设置补一刀「仍要打开」，适合右键菜单不熟的学员。</p>
+        <ol class="method-steps">
+          <li>双击 App（先让它被拦一次，让系统记录下来）</li>
+          <li>打开 <kbd>系统设置</kbd>（左上角苹果菜单 → 系统设置）</li>
+          <li>左边栏点 <kbd>隐私与安全性</kbd>，滚到底部</li>
+          <li>看到一行字：「<b>已阻止使用"许公子的工具包"…</b>」→ 点右边的 <kbd class="accent">仍要打开</kbd></li>
+          <li>输入开机密码 → 回应用程序双击 App ✓</li>
+        </ol>
+        <div class="ascii-shot">系统设置 → 隐私与安全性
+                          ↓ 滚到最下面
+┌──────────────────────────────────────────┐
+│ 安全性                                    │
+│ 允许从以下位置下载的 App:                 │
+│   ◉ App Store                            │
+│   ○ App Store 和被认可的开发者            │
+│                                          │
+│ <span class="warn">已阻止使用"许公子的工具包"</span>            │
+│ <span class="muted">因为来自身份不明的开发者。</span>   [<span class="success">仍要打开</span>] │
+│                                    <span class="success">↑ 点这个</span>│
+└──────────────────────────────────────────┘</div>
+      </div>
+
+      <!-- ============ 方法 3 ============ -->
+      <div class="method">
+        <div class="method-head">
+          <span class="method-num">3</span>
+          <h3 class="method-title">终端命令</h3>
+          <span class="method-tag adv">高级 · 适合走过弯路</span>
+        </div>
+        <p class="method-desc">弹窗变成「App 已损坏」时用这条命令清掉隔离属性（从微信/网盘传的包常见）。</p>
+        <ol class="method-steps">
+          <li>按 <kbd>⌘ Command</kbd> + <kbd>Space</kbd> 调出 Spotlight，输入 <kbd>终端</kbd>，回车</li>
+          <li>粘贴下面这条命令，回车，输入开机密码（盲打看不到光标，正常）</li>
+          <li>命令跑完没报错 → 回应用程序双击 App ✓</li>
+        </ol>
+        <div class="cmd-box">
+          <code id="cmd-xattr">sudo xattr -dr com.apple.quarantine /Applications/许公子的工具包.app</code>
+          <button class="copy-btn" data-target="cmd-xattr">复制</button>
+        </div>
+        <div class="method-note">
+          <b>这条命令在做什么？</b>清掉 macOS 给「从网上下载来的文件」打的隔离标签（com.apple.quarantine），让系统不再把它当陌生 App 拦截。只对这一个 App 生效，安全。
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 安全说明 ============ -->
+    <div class="section">
+      <h2 class="section-title">还有 3 个学员常问的</h2>
+      <p class="section-sub">不放心的话，下面这 3 条点开看一眼再装。</p>
+
+      <details>
+        <summary>为什么 macOS 要拦？</summary>
+        <div>
+          Apple 的 Gatekeeper 默认只放行两种 App：① App Store 上架的；② 开发者在 Apple 公证（Notarization）过的。<br/><br/>
+          公证不光要交开发者账号年费 <b>$99 / 年</b>，还要每次发版都把 dmg 上传 Apple 服务器扫描通过。许公子的工具包是<b>免费开源</b>的小工具，暂时没掏这笔钱——所以系统不认识它的签名，弹窗拦一下。<br/><br/>
+          这个机制对企业级软件挺好，但对独立开发者 / 开源项目不太友好，绕一下就行。
+        </div>
+      </details>
+
+      <details>
+        <summary>这是不是病毒？会偷我数据吗？</summary>
+        <div>
+          不是。<br/><br/>
+          ① <b>开源</b>：每个版本的源码都在 GitHub 公开 → <a href="https://github.com/xupengcheng708-ux/xugongzi-app" target="_blank">github.com/xupengcheng708-ux/xugongzi-app</a>，懂代码的可以自己审。<br/>
+          ② <b>不联网上传</b>：所有处理在你本地 Mac 上跑（视频转写用的是 Apple Silicon 自带的 MLX 框架，模型也在本地）。<br/>
+          ③ <b>体积只有 4 MB</b>：真要塞个木马进去藏不住。<br/>
+          ④ <b>Apple Silicon 原生编译</b>：M1/M2/M3/M4 直接跑，没 Rosetta 转译。
+        </div>
+      </details>
+
+      <details>
+        <summary>公司电脑装不了 / 被 IT 限制怎么办？</summary>
+        <div>
+          有些公司给员工 Mac 装了 MDM（移动设备管理），把「右键打开」「仍要打开」按钮都灰了。两条路：<br/><br/>
+          ① <b>找 IT 加白名单</b>：给他们看 GitHub 仓库链接 + 这个页面，说明是开源本地工具，让他们把这个 App 加进允许列表；<br/>
+          ② <b>改用个人 Mac</b>：自己的 M 系列 MacBook 上跑（推荐，反正这工具是给你做内容用的，跟工作设备分开更好）。
+        </div>
+      </details>
+    </div>
+
+    <!-- ============ CTA ============ -->
+    <div class="cta">
+      <p class="cta-title">还是不行？发个截图给许公子</p>
+      <p class="cta-sub">把弹窗截图 + 你做到第几步 + macOS 版本号发过来，多数 5 分钟内能定位。</p>
+    </div>
+
+    <!-- ============ Footer ============ -->
+    <div class="footer">
+      出品方 · 俗人金鳞🦄Monk <span class="dot">·</span> 抖音号 MONKKKK
+      <br/>
+      <a href="https://github.com/xupengcheng708-ux/xugongzi-app/releases" target="_blank">查看最新版本 ↗</a>
+      <span class="dot">·</span>
+      <a href="https://github.com/xupengcheng708-ux/xugongzi-app" target="_blank">GitHub 仓库 ↗</a>
+    </div>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-target');
+        const el = document.getElementById(id);
+        if (!el) return;
+        const text = el.textContent.trim();
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = '已复制';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove('copied');
+          }, 1800);
+        }).catch(() => {
+          alert('自动复制失败，请手动选中命令复制');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
