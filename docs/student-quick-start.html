@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>5 分钟上手 · 许公子的工具包</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: #F4F1EC;
+    padding: 40px 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  .poster {
+    width: 750px;
+    margin: 0 auto;
+    background: #FFFDF8;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(40, 30, 20, 0.12);
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    background: linear-gradient(135deg, #1A1A2E 0%, #2D2D5F 50%, #4A3F8C 100%);
+    padding: 56px 48px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, #FFE66D 0%, transparent 70%);
+    opacity: 0.35;
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -120px; left: -60px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, #FF6B6B 0%, transparent 70%);
+    opacity: 0.25;
+    border-radius: 50%;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255, 230, 109, 0.18);
+    color: #FFE66D;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255, 230, 109, 0.35);
+    position: relative;
+    z-index: 2;
+  }
+  .hero-title {
+    font-size: 56px;
+    font-weight: 900;
+    color: #FFF;
+    line-height: 1.1;
+    margin-bottom: 18px;
+    letter-spacing: -1px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-title .accent {
+    color: #FFE66D;
+    background: linear-gradient(180deg, transparent 65%, rgba(255, 107, 107, 0.4) 65%);
+    padding: 0 4px;
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+  .meta-chip {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #FFF;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+  }
+  .meta-chip.brand {
+    background: #FFE66D;
+    color: #1A1A2E;
+    border-color: #FFE66D;
+    font-weight: 700;
+  }
+
+  /* ============ STEPS COMMON ============ */
+  .steps {
+    padding: 48px 48px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .step {
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    position: relative;
+  }
+  .step-head {
+    padding: 28px 32px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .step-num {
+    font-size: 72px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -4px;
+    font-style: italic;
+  }
+  .step-emoji {
+    font-size: 44px;
+    line-height: 1;
+  }
+  .step-title-wrap {
+    flex: 1;
+  }
+  .step-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    opacity: 0.6;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .step-title {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+  }
+  .step-body {
+    background: #FFF;
+    padding: 26px 32px 28px;
+  }
+  .step-body p {
+    font-size: 15px;
+    color: #3A3A3A;
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+  .step-body p:last-of-type { margin-bottom: 0; }
+  .step-body strong { color: #1A1A2E; font-weight: 700; }
+
+  .chip {
+    display: inline-block;
+    background: #F4F1EC;
+    color: #1A1A2E;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: "SF Mono", Menlo, monospace;
+    margin: 0 2px;
+  }
+  .kbd {
+    display: inline-block;
+    background: #1A1A2E;
+    color: #FFE66D;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: "SF Mono", Menlo, monospace;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+    margin: 0 2px;
+  }
+  .tip {
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.55;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .tip-icon { font-size: 18px; line-height: 1.4; }
+
+  /* ============ STEP 1 · 红 ============ */
+  .step-1 .step-head { background: #FF6B6B; color: #FFF; }
+  .step-1 .step-num { color: rgba(255, 255, 255, 0.95); text-shadow: 4px 4px 0 rgba(0,0,0,0.08); }
+  .step-1 .step-label { color: #FFF; opacity: 0.85; }
+  .step-1 .tip { background: #FFF0F0; color: #C92A2A; border-left: 4px solid #FF6B6B; }
+  .step-1 .link-btn {
+    display: inline-block;
+    background: #1A1A2E;
+    color: #FFE66D;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: "SF Mono", Menlo, monospace;
+    text-decoration: none;
+    margin-top: 4px;
+  }
+
+  /* ============ STEP 2 · 青绿 ============ */
+  .step-2 .step-head { background: #4ECDC4; color: #FFF; }
+  .step-2 .step-num { color: rgba(255, 255, 255, 0.95); text-shadow: 4px 4px 0 rgba(0,0,0,0.08); }
+  .step-2 .step-label { color: #FFF; opacity: 0.85; }
+  .step-2 .tip { background: #E8FBF9; color: #0F766E; border-left: 4px solid #4ECDC4; }
+
+  /* ============ STEP 3 · 黄 ============ */
+  .step-3 .step-head { background: #FFE66D; color: #1A1A2E; }
+  .step-3 .step-num { color: #1A1A2E; text-shadow: 4px 4px 0 rgba(0,0,0,0.06); }
+  .step-3 .step-label { color: #1A1A2E; opacity: 0.65; }
+  .step-3 .tip { background: #FFF9DB; color: #8B6914; border-left: 4px solid #FFE66D; }
+  .dep-list {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .dep-pill {
+    background: #1A1A2E;
+    color: #FFE66D;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: "SF Mono", Menlo, monospace;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dep-pill .order {
+    background: #FFE66D;
+    color: #1A1A2E;
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ============ STEP 4 · 浅绿 ============ */
+  .step-4 .step-head { background: #95E1D3; color: #1A1A2E; }
+  .step-4 .step-num { color: #1A1A2E; text-shadow: 4px 4px 0 rgba(0,0,0,0.06); }
+  .step-4 .step-label { color: #1A1A2E; opacity: 0.65; }
+  .step-4 .tip { background: #E8F7F3; color: #2A6B5C; border-left: 4px solid #95E1D3; }
+  .highlight-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #95E1D3 0%, #4ECDC4 100%);
+    color: #1A1A2E;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 2px;
+  }
+
+  /* ============ STEP 5 · 淡紫 ============ */
+  .step-5 .step-head { background: #C7CEEA; color: #1A1A2E; }
+  .step-5 .step-num { color: #1A1A2E; text-shadow: 4px 4px 0 rgba(0,0,0,0.06); }
+  .step-5 .step-label { color: #1A1A2E; opacity: 0.65; }
+  .step-5 .tip { background: #EEF0FB; color: #3F3D72; border-left: 4px solid #C7CEEA; }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    margin: 24px 48px 48px;
+    background: linear-gradient(135deg, #1A1A2E 0%, #4A3F8C 100%);
+    border-radius: 24px;
+    padding: 40px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .footer::before {
+    content: "🦄";
+    position: absolute;
+    top: -20px; right: -10px;
+    font-size: 120px;
+    opacity: 0.08;
+    transform: rotate(15deg);
+  }
+  .footer-title {
+    color: #FFE66D;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 2;
+  }
+  .footer-sub {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 2;
+  }
+  .download-btn {
+    display: inline-block;
+    background: #FFE66D;
+    color: #1A1A2E;
+    padding: 16px 36px;
+    border-radius: 999px;
+    font-size: 17px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(255, 230, 109, 0.3);
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 2;
+    letter-spacing: 0.3px;
+  }
+  .footer-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    position: relative;
+    z-index: 2;
+    flex-wrap: wrap;
+  }
+  .footer-brand span {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .footer-brand .douyin {
+    background: rgba(255, 230, 109, 0.15);
+    color: #FFE66D;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-family: "SF Mono", Menlo, monospace;
+  }
+  .stuck {
+    margin-top: 18px;
+    background: rgba(255, 107, 107, 0.15);
+    border: 1px dashed rgba(255, 107, 107, 0.5);
+    color: #FFB8B8;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <span class="hero-tag">⚡ 学员快速上手指南</span>
+    <h1 class="hero-title">5 分钟<br><span class="accent">上手许公子的工具包</span></h1>
+    <p class="hero-sub">为内容创作者打造的 macOS 本地工具集<br>下载 · 安装 · 抓抖音文案，一条龙搞定</p>
+    <div class="hero-meta">
+      <span class="meta-chip brand">🦄 俗人金鳞 出品</span>
+      <span class="meta-chip">📦 v Latest</span>
+      <span class="meta-chip">💻 macOS Apple Silicon</span>
+    </div>
+  </section>
+
+  <!-- ============ STEPS ============ -->
+  <section class="steps">
+
+    <!-- STEP 1 -->
+    <article class="step step-1">
+      <div class="step-head">
+        <div class="step-num">01</div>
+        <div class="step-emoji">📥</div>
+        <div class="step-title-wrap">
+          <div class="step-label">STEP 01 · DOWNLOAD</div>
+          <div class="step-title">下载安装包（4MB，几秒搞定）</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>去 <strong>GitHub Releases</strong> 找最新版 <span class="chip">.dmg</span> 文件，整个包不到 4MB。</p>
+        <p>关键 ⚠️：Mac 用户认准带 <span class="chip">aarch64.dmg</span> 字样那个（M1/M2/M3/M4 全适用）。</p>
+        <a class="link-btn" href="https://github.com/xupengcheng708-ux/xugongzi-app/releases/latest">🔗 github.com/.../releases/latest</a>
+        <div class="tip">
+          <span class="tip-icon">🎯</span>
+          <span>2025 年后买的 Mac 基本都是 Apple Silicon，直接选 aarch64 不会错。</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- STEP 2 -->
+    <article class="step step-2">
+      <div class="step-head">
+        <div class="step-num">02</div>
+        <div class="step-emoji">🚀</div>
+        <div class="step-title-wrap">
+          <div class="step-label">STEP 02 · INSTALL</div>
+          <div class="step-title">拖进「应用程序」+ 破开发者验证</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>双击 <span class="chip">.dmg</span> 弹出 3 个图标 → 把 App 拖到「<strong>应用程序</strong>」文件夹。</p>
+        <p>第一次打开会弹「无法验证开发者」→ <strong>右键 App → 打开 → 弹窗里再点「打开」</strong>。</p>
+        <p>一次解决，以后双击就行 ✅</p>
+        <div class="tip">
+          <span class="tip-icon">💡</span>
+          <span>这不是 App 有问题，是 macOS 对所有非 App Store 应用的默认拦截，所有独立 App 都这样。</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- STEP 3 -->
+    <article class="step step-3">
+      <div class="step-head">
+        <div class="step-num">03</div>
+        <div class="step-emoji">🧱</div>
+        <div class="step-title-wrap">
+          <div class="step-label">STEP 03 · DEPENDENCIES</div>
+          <div class="step-title">5 个系统依赖一键装齐</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>打开 App → <strong>设置页 → 系统依赖卡片</strong>，按顺序点「一键安装」即可。</p>
+        <p>⚠️ <strong>Homebrew 必须最先装</strong>，其他 4 个都依赖它。</p>
+        <div class="dep-list">
+          <span class="dep-pill"><span class="order">1</span>Homebrew</span>
+          <span class="dep-pill"><span class="order">2</span>yt-dlp</span>
+          <span class="dep-pill"><span class="order">3</span>ffmpeg</span>
+          <span class="dep-pill"><span class="order">4</span>mlx_whisper</span>
+          <span class="dep-pill"><span class="order">5</span>python-venv-f2</span>
+        </div>
+        <div class="tip">
+          <span class="tip-icon">✅</span>
+          <span>全部装完，进度条从灰变绿，就可以进下一步了。</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- STEP 4 -->
+    <article class="step step-4">
+      <div class="step-head">
+        <div class="step-num">04</div>
+        <div class="step-emoji">📁</div>
+        <div class="step-title-wrap">
+          <div class="step-label">STEP 04 · BIND FOLDER</div>
+          <div class="step-title">绑定保存目录（推荐第二大脑）</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>设置页点 <span class="highlight-btn">⚡ 绑定第二大脑</span> 一键填好 3 个目录。</p>
+        <p>大文件目录（视频/音频）建议放<strong>外接盘</strong>或 <span class="chip">~/Movies/</span>，避免吃光主盘。</p>
+        <p>没有 vault？桌面建一个 <span class="chip">xgz/</span> 子目录就行。</p>
+        <div class="tip">
+          <span class="tip-icon">📦</span>
+          <span>所有抓下来的视频、转写好的逐字稿、灵感卡，都会自动归到你绑的目录里。</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- STEP 5 -->
+    <article class="step step-5">
+      <div class="step-head">
+        <div class="step-num">05</div>
+        <div class="step-emoji">🎬</div>
+        <div class="step-title-wrap">
+          <div class="step-label">STEP 05 · START</div>
+          <div class="step-title">粘抖音链接 → 一键出逐字稿</div>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>切到 <strong>灵感提取</strong> tab → 粘抖音链接（整段分享文案也行，自动抽 URL）。</p>
+        <p>按 <span class="kbd">⌘</span> <span class="kbd">Enter</span> 直接开抓，几秒后得到<strong>带时间码的逐字稿</strong>。</p>
+        <p>第一次抓抖音前要扫码登录，照错误提示去 <strong>抓整个号</strong> tab 完成即可。</p>
+        <div class="tip">
+          <span class="tip-icon">🎉</span>
+          <span>到这一步，你已经能用工具包采集灵感了。剩下的功能（批量抓号、视频号、灵感处理）边用边摸。</span>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <section class="footer">
+    <div class="footer-title">⬇️ 现在就下载</div>
+    <p class="footer-sub">macOS Apple Silicon · 4MB · 完全本地运行</p>
+    <a class="download-btn" href="https://github.com/xupengcheng708-ux/xugongzi-app/releases/latest">📦 前往 GitHub Releases</a>
+    <div>
+      <div class="stuck">🆘 卡住了？截图丢给许公子，秒回</div>
+    </div>
+    <div class="footer-brand">
+      <span>🦄 俗人金鳞 出品</span>
+      <span class="douyin">抖音 @MONKKKK</span>
+      <span>·</span>
+      <span>给内容创作者的本地工具</span>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>
