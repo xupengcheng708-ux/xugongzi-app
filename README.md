@@ -64,7 +64,9 @@ a4755c5bcd895298b186c5a2e7adaf0ba8b8bf51dbf141ac76c23baa26d36727
 
 **哪些操作需要网络？** 已备齐组件和模型的本地转写在 Mac 上进行。在线提取、账号登录、下载组件或模型、检查更新会连接相应服务。
 
-[下载离线安装指南](https://github.com/xupengcheng708-ux/xugongzi-app/raw/main/docs/student-quick-start.html)　·　[下载首次打开说明](https://github.com/xupengcheng708-ux/xugongzi-app/raw/main/docs/macos-first-open.html)　·　[反馈问题](https://github.com/xupengcheng708-ux/xugongzi-app/issues)
+**安装指南在哪里？** 双击下载的 `.dmg`，在应用和「应用程序」文件夹下方，双击「安装指南.html」即可离线阅读。首次打开遇到警告时，请先看 [Apple 的安全打开说明](https://support.apple.com/zh-cn/102445)。
+
+[反馈问题](https://github.com/xupengcheng708-ux/xugongzi-app/issues)
 
 反馈前请隐藏私人文件路径、账号、登录凭据和素材内容。仅供个人学习研究使用。请勿用于商业搬运、二次分发、批量盗用他人内容。
 
