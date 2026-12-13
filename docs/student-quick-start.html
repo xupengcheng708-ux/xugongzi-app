@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>装好工具包，转写第一段录音 · 许鹏程工具包 v2.8.0</title>
+<title>装好工具包，转写第一段录音 · 许鹏程工具包 v2.8.1</title>
 <style>
 :root{color-scheme:light dark;--bg:#f4f6f9;--paper:#fff;--ink:#182131;--muted:#495870;--rule:#dde3eb;--accent:#164cc4;--btn:#174bb6;--warning:#fff7df;--warntext:#64440c}
 @media(prefers-color-scheme:dark){:root{--bg:#10151d;--paper:#1b2230;--ink:#eaf1fe;--muted:#bfcbdf;--rule:#354052;--accent:#98bcff;--btn:#245cca;--warning:#382e1c;--warntext:#ffdd96}}
@@ -32,21 +32,23 @@ footer{border-top:1px solid var(--rule);padding:20px 0 0;color:var(--muted);font
 </style>
 </head><body>
 <main><header>
-<small>许鹏程工具包　/　v2.8.0　/　Apple 芯片 Mac</small>
+<small>许鹏程工具包　/　v2.8.1　/　Apple 芯片 Mac</small>
 <h1>装好工具包，转写第一段录音</h1>
 <p>从安装到找到第一份文案。已经打开安装包的话，直接把应用拖入「应用程序」。</p>
-<nav><a class="link" href="https://github.com/xupengcheng708-ux/xugongzi-app/releases/tag/v2.8.0">查看发布页与校验值</a><a href="https://github.com/xupengcheng708-ux/xugongzi-app/releases/download/v2.8.0/XuPengcheng-Toolkit-2.8.0-macOS-arm64.dmg">下载安装包</a></nav>
+<nav><a class="link" href="https://github.com/xupengcheng708-ux/xugongzi-app/releases/tag/v2.8.1">查看发布页与校验值</a><a href="https://github.com/xupengcheng708-ux/xugongzi-app/releases/download/v2.8.1/XuPengcheng-Toolkit-2.8.1-macOS-arm64.dmg">下载安装包</a></nav>
 </header>
 <article><span aria-hidden="true">01</span><div><h2>确认机型，安装应用</h2>
 <p>点屏幕左上角苹果菜单，打开「关于本机」。本版适用于搭载 Apple 芯片的 Mac，建议使用 macOS 14 或以上版本。Intel 机型无法使用此安装包。</p>
-<p>下载 <code>XuPengcheng-Toolkit-2.8.0-macOS-arm64.dmg</code>。打开磁盘映像，把「许鹏程工具包」拖到「应用程序」，等复制完成再推出磁盘映像。</p>
-<p><strong>从旧版升级</strong>时，先等手头任务完成，按 ⌘Q 退出旧版。由于应用换了名字，安装后可能同时看到两个图标。请从「应用程序」打开「许鹏程工具包」，核对左上角显示 v2.8.0。</p></div></article><article><span aria-hidden="true">02</span><div><h2>首次打开时看清系统提示</h2>
+<p>下载 <code>XuPengcheng-Toolkit-2.8.1-macOS-arm64.dmg</code>。打开磁盘映像，把「许鹏程工具包」拖到「应用程序」，等复制完成再推出磁盘映像。</p>
+<p><strong>从旧版升级</strong>时，先等手头任务完成，按 ⌘Q 退出旧版。请从「应用程序」打开「许鹏程工具包」，核对左上角显示 v2.8.1。升级后请先到「设置」核对保存目录，已有文案不会自动搬家。</p></div></article><article><span aria-hidden="true">02</span><div><h2>首次打开时看清系统提示</h2>
 <p>这个版本使用本地签名，未经 Apple 公证。如果看到「无法验证开发者」，请先核对下载来源和发布页提供的 SHA-256 文件校验值，再查看 <a href="https://support.apple.com/zh-cn/102445">Apple 的安全打开说明</a>。</p>
 <aside>如果系统提示应用已损坏、可能损害电脑，或文件校验值不符，请停止安装，不要绕过警告。</aside></div></article><article><span aria-hidden="true">03</span><div><h2>检查需要的组件</h2>
 <p>进入「设置」里的「系统依赖」，点「重新检测」。如果缺少 Homebrew，先按<a href="https://brew.sh/">官网说明</a>安装。回到工具包后，按需点击缺失组件旁的「一键安装」。</p>
 <p>本地转写需要 ffmpeg 和 mlx_whisper。在线提取会用到 yt-dlp，抖音作品列表会用到 python-venv-f2，分离人声会用到 audio-separator。初次安装组件和下载模型需要联网。</p></div></article><article><span aria-hidden="true">04</span><div><h2>选好文案和素材的保存位置</h2>
 <p>有知识库时，在「设置」中点击「一键绑定」，选择自己的知识库根目录。填写本人抖音主页，方便区分本人和外部作品。也可以在「保存目录」里自行选择文案目录。</p>
-<p>本地音视频默认归个人。转写别人的素材时，请将「语料归属」改为「外部语料」。视频、音乐和分离音轨选知识库外的文件夹。</p></div></article><article><span aria-hidden="true">05</span><div><h2>先试一段自己的短录音</h2>
+<p>绑定后，使用默认目录时，别人的单条作品进「灵感池」，整号作品按账号保存在「拆解池」的「作品原文」里。识别为本人的作品和本地音视频文案进「个人语料 / 日常思考」。</p>
+<p>转写别人的本地文件时，可在「语料归属」选「灵感池」。要存朋友圈草稿，先选「个人语料 / 朋友圈」。这只会把文案存到本地，不会发布到微信。</p>
+<p>手动输入目录后，按回车或离开输入框保存。自动模式优先用自定义目录。手动选择归属会使用已绑定知识库的标准目录。要恢复三个默认位置，请重新绑定同一个知识库。视频、音乐和分离音轨请选择知识库外的文件夹。</p></div></article><article><span aria-hidden="true">05</span><div><h2>先试一段自己的短录音</h2>
 <p>打开「本地视频」，选择一段有清晰说话声的录音或短视频，选好语言后点「开始转写」。完成后，在「任务进度」点「Finder 打开」定位文案，或点「打开产物」直接阅读。</p>
 <p>需要处理抖音链接时，先到「抓整个号」点「打开登录窗口」。在登录窗口完成扫码后，保留窗口并回到工具包，点击「我登录好了 · 保存登录状态」。确认保存成功后再关登录窗口。</p>
 <p>到「灵感提取」粘贴有权处理的作品链接，点「开始提取」。批量处理前先核对一条作品的保存位置和文字内容。</p></div></article>
