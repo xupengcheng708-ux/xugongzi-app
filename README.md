@@ -1,288 +1,71 @@
-<div align="center">
+# 许鹏程工具包
 
-# 🎬 许公子的工具包
+在 Mac 上把音视频转成带时间码的文案，整理账号作品，分离人声和伴奏。
 
-**一台 Mac，一个 App，把抖音视频变成可二创的文案。**
+**[下载许鹏程工具包 v2.8.0 · macOS 安装包](https://github.com/xupengcheng708-ux/xugongzi-app/releases/download/v2.8.0/XuPengcheng-Toolkit-2.8.0-macOS-arm64.dmg)**　·　[版本说明](https://github.com/xupengcheng708-ux/xugongzi-app/releases/tag/v2.8.0)　·　[历史版本](https://github.com/xupengcheng708-ux/xugongzi-app/releases)
 
-[![Latest Release](https://img.shields.io/github/v/release/xupengcheng708-ux/xugongzi-app?style=flat-square&color=007aff&label=最新版本)](https://github.com/xupengcheng708-ux/xugongzi-app/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/xupengcheng708-ux/xugongzi-app/total?style=flat-square&color=34c759&label=累计下载)](https://github.com/xupengcheng708-ux/xugongzi-app/releases)
-[![Platform](https://img.shields.io/badge/平台-macOS%20Apple%20Silicon-1d1d1f?style=flat-square)](https://github.com/xupengcheng708-ux/xugongzi-app/releases/latest)
-[![License](https://img.shields.io/badge/许可证-个人学习使用-86868b?style=flat-square)](#)
+适用于 **Apple 芯片 Mac**，建议使用 macOS 14 或更高版本。请在「关于本机」里核对芯片类型。此安装包不支持 Intel Mac。
 
-### [⬇ 下载最新版本 (.dmg)](https://github.com/xupengcheng708-ux/xugongzi-app/releases/latest)
+> **首次安装前请看**　本版采用本地签名，未经 Apple 公证。如果 macOS 提示无法验证开发者，请先核对来源和下方校验值，参阅 [Apple 的安全打开说明](https://support.apple.com/zh-cn/102445)。如果提示应用已损坏、将损害电脑，或校验值不符，请停止安装。
 
-<sub>下载后双击挂载 · 拖到「应用程序」· 第一次打开看 [FAQ §1](#-faq-五条最常被问)</sub>
+## 安装与升级
 
----
-
-</div>
-
-<br/>
-
-## 💡 这是什么
-
-许公子的工具包是一个**只跑在你自己 Mac 上**的桌面 App。
-
-把一条抖音/B站/小红书/YouTube 的视频链接粘进去，几秒钟之后，你会得到：
-
-- 一份带**时间码**的逐字稿（Markdown 格式）
-- 一份自动整理好的文案（去口语化、分段、可直接复制）
-- 如果你愿意，再附带一份**对标拆解 prompt**——丢给 ChatGPT 或 Claude，就能直接看到这条视频的钩子、框架、金句
-
-整个过程不联网（除了下视频本身），不上传，不收钱，不要登录。
-
-<br/>
-
-## 👀 给谁用
-
-- 内容创作者，每天要刷大量同行视频、找选题、做对标
-- 半堂好课、训练营学员，需要把上课录音、嘉宾分享转成文字稿
-- 任何**「我看到一条好视频，想要它的文案」**的人
-
-## 🚫 不是给谁用
-
-- 想批量搬运视频去重新发布的——这个 App 不是为搬运设计的，请绕路
-- 完全不会用 Mac 的小白——你至少需要会双击 .dmg、会拖文件、会打开「系统设置」
-- Intel Mac 用户——目前只支持 Apple Silicon（M1/M2/M3/M4）
-
-<br/>
-
----
-
-## ⚡ 三步上手
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-### 1️⃣ 下载
-
-去 [Releases 页面](https://github.com/xupengcheng708-ux/xugongzi-app/releases/latest) 下最新的 `.dmg`，双击挂载，把 App 图标拖到「应用程序」文件夹。
-
-</td>
-<td width="33%" valign="top">
-
-### 2️⃣ 装依赖
-
-第一次打开 App，去 **⚙ 设置 → 系统依赖**，点「一键安装」。会装 5 个工具，需要 3-5 分钟。
-
-</td>
-<td width="33%" valign="top">
-
-### 3️⃣ 开用
-
-粘一条抖音链接进去，按回车。文案会自动出现在你设置的「保存目录」里。
-
-</td>
-</tr>
-</table>
-
-> [!TIP]
-> 第一次打开如果弹「**无法验证开发者**」，别慌。这是 macOS 拦截没有花 99$/年公证的 App，不是病毒。看 [FAQ §1](#-faq-五条最常被问)。
-
-<br/>
-
----
-
-## 🎁 6 大功能
-
-> 一句话原则：**每个功能都是「粘一个链接，等几秒，拿一份 .md」**。
-
-<br/>
-
-### ⭐ 💡 灵感提取（最常用）
-
-粘一条视频链接 → 自动下载 → 转写 → 整理 → 存到「灵感池」目录。
-适合刷到一条好视频想立刻把文案存下来。
-
-### 📥 抓整个号
-
-输入一个抖音主页链接 → 拉出他全部作品列表 → **勾选你想要的那几条** → 批量下载 + 批量转写。
-适合做对标账号深度拆解、扒同行的爆款规律。
-
-### 📁 本地视频转写
-
-不依赖网络。把本地的 .mp4 / .mov / .mp3 / .m4a 拖进去，转成带时间码的 .md。
-适合处理上课录音、嘉宾分享、自己拍的素材。
-
-### 🎵 音乐解密
-
-把网易云、QQ 音乐离线下载的加密文件（.ncm / .qmc）解成正常 .mp3。
-适合需要用音频做剪辑配乐的人。
-
-### 🎤 人声分离
-
-把一首歌或一段视频音轨拆成「纯人声」和「纯伴奏」两个文件。
-适合做翻唱、做卡拉 OK、想要纯净人声素材。
-
-### ⏱ 任务进度
-
-不是独立功能，是一个**总控台**——所有后台任务（下载、转写、解密、分离）的实时状态都在这里看。
-点错了？取消。卡住了？重试。
-
-<br/>
-
----
-
-## 📋 系统要求
-
-| 项目 | 要求 |
-|---|---|
-| 操作系统 | macOS 14 (Sonoma) 及以上 |
-| 芯片 | Apple Silicon（M1 / M2 / M3 / M4），**不支持 Intel** |
-| 磁盘 | 至少 5 GB 空闲（用来存模型和素材） |
-| 内存 | 8 GB 起步，推荐 16 GB |
-| 网络 | 首次装依赖需要联网；之后只下视频时需要网 |
-
-### 需要的命令行工具（App 会自动帮你装）
-
-5 个开源工具，全部通过 [Homebrew](https://brew.sh) 安装：
-
-| 工具 | 用途 | 大小 |
-|---|---|---|
-| `yt-dlp` | 视频下载（B站 / YouTube 等） | ~30 MB |
-| `ffmpeg` | 音视频格式转换 | ~100 MB |
-| `mlx_whisper` | 苹果芯片专用的本地转写引擎 | ~500 MB |
-| `python@3.11 + f2` | 抖音作品列表抓取 | ~200 MB |
-| `demucs` | 人声分离模型 | ~1.5 GB |
-
-> [!NOTE]
-> 你电脑里可能已经装过其中几个。App 会自动检测，缺什么装什么，已装的不会重复装。
-
-<br/>
-
----
-
-## ❓ FAQ（五条最常被问）
+1. 下载上方以 `.dmg` 结尾的文件。GitHub 自动生成的 ZIP 和 TAR.GZ 仅包含这个仓库的说明文件。
+2. 如果你在用旧版，请先等任务结束，按 **⌘Q** 完全退出。
+3. 双击安装包，把左侧的「许鹏程工具包」拖到右侧「应用程序」。复制完成后，推出磁盘映像。
+4. 从「应用程序」打开「许鹏程工具包」，确认左上角显示 **v2.8.0**。本版更换了应用名称，旧版图标可能还在程序坞里。打开新版后，请核对「设置」中的保存目录。
 
 <details>
-<summary><b>① 第一次打开弹「无法验证开发者」/「已损坏」，怎么办？</b></summary>
+<summary>如何核对下载文件</summary>
 
-<br/>
+如果安装包保存在默认的「下载」文件夹、文件名未改动，可以在终端运行以下只读命令。
 
-**这是 macOS 拦截没有花 99$/年公证的 App，不是 App 本身的问题。** 解决方法：
-
-**方案 A（推荐）**：
-1. 看到警告 → 点「**完成**」（**千万别点「移到废纸篓」**）
-2. 打开 **系统设置** → 左侧 **隐私与安全性**
-3. 滚到「安全性」区，会看到一行「**已阻止『许公子的工具包』**」
-4. 点旁边的「**仍要打开**」按钮 → 输入开机密码 → 启动 ✓
-
-**方案 B**（弹「已损坏」用这个）：
-打开「终端」，粘贴这条命令：
-
-```bash
-xattr -cr /Applications/许公子的工具包.app
+```sh
+shasum -a 256 "$HOME/Downloads/XuPengcheng-Toolkit-2.8.0-macOS-arm64.dmg"
 ```
 
-回车 → 没报错 → 回 Applications 双击 App 就能打开。
+v2.8.0 的 SHA-256 校验值为
 
-> 这一步只做一次，之后每次双击直接开。详细图文版看 [使用指南](./dmg-extra/使用指南.html) 或 [macos-first-open.html](./docs/macos-first-open.html)。
+```text
+a4755c5bcd895298b186c5a2e7adaf0ba8b8bf51dbf141ac76c23baa26d36727
+```
 
-</details>
-
-<details>
-<summary><b>② 为什么下载 .dmg 这么慢？</b></summary>
-
-<br/>
-
-`.dmg` 文件 80-120 MB，从 GitHub 下载在国内可能比较慢。**三个加速方案**：
-
-- **挂代理**（最稳）：把 GitHub 走代理
-- **镜像下载**：去 https://ghproxy.com/ 或 https://gh.api.99988866.xyz/ 粘 release 链接
-- **加许公子微信要直链**：班主任会给你内部 OSS 加速链
+校验值相同说明文件与本次发布的副本一致。若有不同，请停止安装并重新核对下载来源。
 
 </details>
 
-<details>
-<summary><b>③ 装完为什么打开版本号还是旧的？</b></summary>
+## 先转写一段自己的录音
 
-<br/>
+打开「设置」里的「系统依赖」并点「重新检测」。如果缺少 Homebrew，先按[官网说明](https://brew.sh/)安装。按需点击各组件旁的「一键安装」。首次下载组件和模型需要联网，请预留磁盘空间。
 
-99% 是新版本 `.dmg` **没有真的覆盖掉旧 App**。检查：
+本地转写需要 ffmpeg 和 mlx_whisper。选好文案保存目录后，到「本地视频」选一段短录音，确认语言和归属，点「开始转写」。完成后打开「任务进度」，点「Finder 打开」就能找到文案。
 
-1. 退出 App（菜单栏 → 许公子的工具包 → 退出，**或 Cmd+Q**）
-2. 去「访达 → 应用程序」找到「许公子的工具包」**右键 → 显示简介**
-3. 看版本号是不是新的；如果不是，说明刚才拖进去的时候 macOS 弹「替换？」你点了「保留两者」
-4. 删掉旧的那个，重新装一次
+| 你要做的事 | 打开哪个页面 | 操作 |
+| --- | --- | --- |
+| 提取一条视频的文案 | 灵感提取 | 粘贴分享链接，选择语言，按需保留视频 |
+| 整理抖音作品 | 抓整个号 | 打开登录窗口，完成扫码并保存登录，拉取列表后选择有权处理的作品 |
+| 转写自己的音视频 | 本地视频 | 选择单个文件，或添加多个文件按顺序转写 |
+| 处理获授权的音乐 | 音乐解密 | 选择本地 NCM 文件或有效的汽水音乐分享链接 |
+| 分离声音 | 人声分离 | 选择模型和输出目录，完成后可逐轨试听 |
+| 查看或重试 | 任务进度 | 定位产物、暂停或继续批次、查看并重试失败项 |
 
-> 配置、cookie、历史记录都会保留，放心覆盖。
+## 文案与素材怎么存
 
-</details>
+- 在「设置」中点「一键绑定」，选中自己的知识库根目录。文案按个人或外部来源、年份和月份归入「01_原始语料」。你也可以分别设置文案目录。
+- 在「本人账号」填写自己的抖音主页。优先按账号标识匹配，缺少标识时再核对昵称。本地文件默认归个人，转写他人素材前可以改归属。
+- 视频、音乐和分离音轨保存在知识库外。保留视频时如果外接盘离线，会改存到本机「影片 / 许鹏程工具包 / 保留视频」并提示位置。
+- Eagle 联动可选。需要同时保留本地副本时，关闭导入后删除选项。
 
-<details>
-<summary><b>④ 抓抖音视频提示「需要登录」/「Fresh cookies needed」？</b></summary>
+## 常见问题
 
-<br/>
+**登录抖音后仍提示未登录？** 完成扫码后先保留登录窗口，回到「抓整个号」点「我登录好了 · 保存登录状态」，看到保存成功后再关闭窗口。在线作品的获取范围受登录状态和平台权限影响。
 
-抖音的接口需要登录态。第一次抓账号前要做一次「**抽 cookie**」操作：
+**切换页面后去哪里看结果？** 正在处理的任务可以在「任务进度」查看。批量任务点暂停后，会先完成当前这一条。清除记录不会删除已经保存的文件。
 
-1. 切到「📥 抓整个号」
-2. 点「**① 打开登录窗口**」→ 会弹出一个抖音的网页窗口
-3. 用手机抖音 App **扫码登录**
-4. ⚠️ **不要关弹窗** → 先回主窗口
-5. 点「**④ 我登录好了 · 抽 cookie**」→ 看到「✓ 抽取 N 个 cookie」
-6. 这时再关 WebView 弹窗
+**哪些操作需要网络？** 已备齐组件和模型的本地转写在 Mac 上进行。在线提取、账号登录、下载组件或模型、检查更新会连接相应服务。
 
-> Cookie 会存到本地，下次开 App 还在。如果哪天又失败，重新走一遍 6 步即可。
+[下载离线安装指南](https://github.com/xupengcheng708-ux/xugongzi-app/raw/main/docs/student-quick-start.html)　·　[下载首次打开说明](https://github.com/xupengcheng708-ux/xugongzi-app/raw/main/docs/macos-first-open.html)　·　[反馈问题](https://github.com/xupengcheng708-ux/xugongzi-app/issues)
 
-</details>
+反馈前请隐藏私人文件路径、账号、登录凭据和素材内容。仅供个人学习研究使用。请勿用于商业搬运、二次分发、批量盗用他人内容。
 
-<details>
-<summary><b>⑤ 学员怎么入群？非学员能用吗？</b></summary>
-
-<br/>
-
-- **学员**：进半堂好课 2.0 的同学，加许公子微信或问班主任要专属内部群
-- **非学员**：App 本体公开放在 GitHub 上，任何人都可以下载使用。**遇到问题请先看 [使用指南](./dmg-extra/使用指南.html)**，里面 90% 的坑都写了。如果还是搞不定，去 [Issues](https://github.com/xupengcheng708-ux/xugongzi-app/issues) 提一个
-
-</details>
-
-<br/>
-
----
-
-## 🛠 出品方
-
-<table>
-<tr>
-<td width="120" valign="top">
-
-🦄
-
-</td>
-<td valign="top">
-
-**俗人金鳞 · Monk**
-
-抖音 [@MONKKKK](https://www.douyin.com/user/MONKKKK) · 半堂好课 2.0 出品人
-
-「我做这个 App 就一个原因：我自己每天要刷上百条视频找选题、做对标。
-我不想每条都点开看 60 秒再判断。我想要的是——粘一个链接，5 秒之后告诉我它讲了什么。
-所以我做了这个工具。先给自己用，再给学员用。」
-
-</td>
-</tr>
-</table>
-
-<br/>
-
-### 相关链接
-
-- 📘 [完整使用指南](./dmg-extra/使用指南.html)（HTML 版，跟随 .dmg 一起分发）
-- 🆘 [macOS 首次打开问题](./docs/macos-first-open.html)（独立单页，可分享）
-- 🎓 [学员快速入门](./docs/student-quick-start.html)（750px 长图风格）
-- 🐛 [反馈问题 / Issues](https://github.com/xupengcheng708-ux/xugongzi-app/issues)
-- 📦 [所有历史版本](https://github.com/xupengcheng708-ux/xugongzi-app/releases)
-
-<br/>
-
----
-
-<div align="center">
-
-<sub>本 App 仅供个人学习研究使用。请勿用于商业搬运、二次分发、批量盗用他人内容。</sub>
-
-<sub>© 2026 俗人金鳞 · Built with ❤️ for content creators</sub>
-
-</div>
+<sub>© 2026 俗人金鳞</sub>
