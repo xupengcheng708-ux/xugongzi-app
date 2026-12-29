@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>装好工具包，转写第一段录音 · 许鹏程工具包 v2.8.1</title>
+<title>装好工具包，转写第一段录音 · 许鹏程工具包 v3.1.2</title>
 <style>
 :root{color-scheme:light dark;--bg:#f4f6f9;--paper:#fff;--ink:#182131;--muted:#495870;--rule:#dde3eb;--accent:#164cc4;--btn:#174bb6;--warning:#fff7df;--warntext:#64440c}
 @media(prefers-color-scheme:dark){:root{--bg:#10151d;--paper:#1b2230;--ink:#eaf1fe;--muted:#bfcbdf;--rule:#354052;--accent:#98bcff;--btn:#245cca;--warning:#382e1c;--warntext:#ffdd96}}
@@ -31,26 +31,53 @@ footer{border-top:1px solid var(--rule);padding:20px 0 0;color:var(--muted);font
 @media print{body,main{background:white;color:black;padding:0;border:none}p,small,strong,a,aside{color:black}article{break-inside:avoid}nav{display:none}}
 </style>
 </head><body>
+
 <main><header>
-<small>许鹏程工具包　/　v2.8.1　/　Apple 芯片 Mac</small>
+<small>许鹏程工具包　/　v3.1.2　/　Apple 芯片 Mac</small>
 <h1>装好工具包，转写第一段录音</h1>
-<p>从安装到找到第一份文案。已经打开安装包的话，直接把应用拖入「应用程序」。</p>
-<nav><a class="link" href="https://github.com/xupengcheng708-ux/xugongzi-app/releases/tag/v2.8.1">查看发布页与校验值</a><a href="https://github.com/xupengcheng708-ux/xugongzi-app/releases/download/v2.8.1/XuPengcheng-Toolkit-2.8.1-macOS-arm64.dmg">下载安装包</a></nav>
+<p>这份指南可以离线阅读。安装组件和首次下载模型需要联网。已经装好应用，可直接从第 3 步开始。</p>
+<nav><a class="link" href="https://github.com/xupengcheng708-ux/xugongzi-app/releases/tag/v3.1.2">查看发布页与校验值</a><a href="https://github.com/xupengcheng708-ux/xugongzi-app/releases/download/v3.1.2/XuPengcheng-Toolkit-3.1.2-macOS-arm64.dmg">下载安装包</a></nav>
 </header>
-<article><span aria-hidden="true">01</span><div><h2>确认机型，安装应用</h2>
-<p>点屏幕左上角苹果菜单，打开「关于本机」。本版适用于搭载 Apple 芯片的 Mac，建议使用 macOS 14 或以上版本。Intel 机型无法使用此安装包。</p>
-<p>下载 <code>XuPengcheng-Toolkit-2.8.1-macOS-arm64.dmg</code>。打开磁盘映像，把「许鹏程工具包」拖到「应用程序」，等复制完成再推出磁盘映像。</p>
-<p><strong>从旧版升级</strong>时，先等手头任务完成，按 ⌘Q 退出旧版。请从「应用程序」打开「许鹏程工具包」，核对左上角显示 v2.8.1。升级后请先到「设置」核对保存目录，已有文案不会自动搬家。</p></div></article><article><span aria-hidden="true">02</span><div><h2>首次打开时看清系统提示</h2>
-<p>这个版本使用本地签名，未经 Apple 公证。如果看到「无法验证开发者」，请先核对下载来源和发布页提供的 SHA-256 文件校验值，再查看 <a href="https://support.apple.com/zh-cn/102445">Apple 的安全打开说明</a>。</p>
-<aside>如果系统提示应用已损坏、可能损害电脑，或文件校验值不符，请停止安装，不要绕过警告。</aside></div></article><article><span aria-hidden="true">03</span><div><h2>检查需要的组件</h2>
-<p>进入「设置」里的「系统依赖」，点「重新检测」。如果缺少 Homebrew，先按<a href="https://brew.sh/">官网说明</a>安装。回到工具包后，按需点击缺失组件旁的「一键安装」。</p>
-<p>本地转写需要 ffmpeg 和 mlx_whisper。在线提取会用到 yt-dlp，抖音作品列表会用到 python-venv-f2，分离人声会用到 audio-separator。初次安装组件和下载模型需要联网。</p></div></article><article><span aria-hidden="true">04</span><div><h2>选好文案和素材的保存位置</h2>
-<p>有知识库时，在「设置」中点击「一键绑定」，选择自己的知识库根目录。填写本人抖音主页，方便区分本人和外部作品。也可以在「保存目录」里自行选择文案目录。</p>
-<p>绑定后，使用默认目录时，别人的单条作品进「灵感池」，整号作品按账号保存在「拆解池」的「作品原文」里。识别为本人的作品和本地音视频文案进「个人语料 / 日常思考」。</p>
-<p>转写别人的本地文件时，可在「语料归属」选「灵感池」。要存朋友圈草稿，先选「个人语料 / 朋友圈」。这只会把文案存到本地，不会发布到微信。</p>
-<p>手动输入目录后，按回车或离开输入框保存。自动模式优先用自定义目录。手动选择归属会使用已绑定知识库的标准目录。要恢复三个默认位置，请重新绑定同一个知识库。视频、音乐和分离音轨请选择知识库外的文件夹。</p></div></article><article><span aria-hidden="true">05</span><div><h2>先试一段自己的短录音</h2>
-<p>打开「本地视频」，选择一段有清晰说话声的录音或短视频，选好语言后点「开始转写」。完成后，在「任务进度」点「Finder 打开」定位文案，或点「打开产物」直接阅读。</p>
-<p>需要处理抖音链接时，先到「抓整个号」点「打开登录窗口」。在登录窗口完成扫码后，保留窗口并回到工具包，点击「我登录好了 · 保存登录状态」。确认保存成功后再关登录窗口。</p>
-<p>到「灵感提取」粘贴有权处理的作品链接，点「开始提取」。批量处理前先核对一条作品的保存位置和文字内容。</p></div></article>
-<footer>仅供个人学习研究使用。<a href="https://github.com/xupengcheng708-ux/xugongzi-app/issues">反馈问题</a>时，请隐藏账号、登录凭据和私人文件路径。</footer>
+<article><span aria-hidden="true">01</span><div><h2>核对机型和安装包</h2>
+<p>打开苹果菜单的「关于本机」。本版适用于 Apple 芯片 Mac，建议使用 macOS 14 或更高版本。Intel 机型无法使用此安装包。</p>
+<p>请从上方发布页下载 <code>XuPengcheng-Toolkit-3.1.2-macOS-arm64.dmg</code>。文件在「下载」文件夹且没有改名时，可打开「终端」，运行这条只读命令。</p>
+<p><code>shasum -a 256 "$HOME/Downloads/XuPengcheng-Toolkit-3.1.2-macOS-arm64.dmg"</code></p>
+<p>将输出开头的 64 个字符与发布页上的 SHA-256 校验值逐位核对。</p>
+<aside>本版未使用 Apple Developer ID 签名，未经 Apple 公证。如提示无法验证开发者，先核对来源和校验值，再参阅<a href="https://support.apple.com/zh-cn/102445">Apple 的安全打开说明</a>。如校验值不符，或系统提示应用已损坏、将损害电脑，请停止安装。</aside>
+</div></article>
+<article><span aria-hidden="true">02</span><div><h2>安装或从 v2.8.1 升级</h2>
+<p>旧版用户请先等任务完成，按 <strong>⌘Q</strong> 完全退出。只关窗口时应用仍留在程序坞。</p>
+<p>打开 DMG，把「许鹏程工具包」拖到「应用程序」。升级时确认替换的是旧版工具包。复制完成后推出磁盘映像，从「应用程序」启动，核对左上角显示 <strong>3.1.2</strong>。</p>
+<p>新版沿用本机正式版数据，不合并测试版的设置、登录状态和提取记录。升级后先到「设置 → 高级设置 → 保存目录」核对位置，已有文案不会自动移动。如果旧路径指向受保护的「00_收件箱」，请重新选择可写的文案目录。</p>
+</div></article>
+<article><span aria-hidden="true">03</span><div><h2>装好转写组件</h2>
+<p>进入<strong>「设置 → 系统维护 → 组件安装」</strong>，点「重新检测」。如果缺少 Homebrew，点「打开 brew.sh」，按<a href="https://brew.sh/">官网说明</a>安装。装好后回来点「重新检测」。</p>
+<p>缺少转写组件时，点<strong>「一键安装转写组件」</strong>并确认。等「音视频处理」（ffmpeg）和「语音转文字」（mlx_whisper）都显示「已安装」，就可以试转录音。</p>
+<p>安装语音转文字时会一起安装「抖音作品读取」，首次配置可能还要下载 uv 和 Python 3.11。「链接下载」和「人声分离」可按需安装。</p>
+</div></article>
+<article><span aria-hidden="true">04</span><div><h2>转写一段自己的短录音</h2>
+<p>原来的「灵感提取」和「本地视频」都在<strong>「快速提取」</strong>。点「选择文件」，或直接拖入一段有清晰人声的录音。原文件留在原位置。</p>
+<p>核对「文案保存到」的位置。需要时展开「更多选项」，调整「转录语言」和「语料归属」，然后点<strong>「开始转写」</strong>。首次使用会下载模型，请保持联网并预留磁盘空间。</p>
+<p>完成后点「打开文案」阅读，或点「复制纯文案」。以后可以到「任务记录」点「定位文案」找回文件。先检查一份结果，再批量添加文件。</p>
+<p>点「校对与导出」可导出 TXT，有完整时间轴时还能「导出 SRT 字幕」。校对只影响本次复制和导出，原稿保留。常用人名和品牌名可加入「设置 → 转写设置 → 专属词库」。</p>
+</div></article>
+<article><span aria-hidden="true">05</span><div><h2>登录抖音，获取作品</h2>
+<p>打开<strong>「账号批量提取」</strong>，点「打开登录窗口」。扫码后先保留窗口，回到工具包点<strong>「我登录好了 · 保存登录状态」</strong>。看到「已保存抖音登录信息」后，粘贴账号主页链接，点「获取作品」。登录失效时请重新扫码并保存。</p>
+<p>只处理你有权使用的作品。选择「保存内容」后，部分作品会自动勾选。初次试用请先点「清空」，再勾选一条，确认按钮显示「批量下载 1 条」后再点。能看到的作品受登录状态和平台权限影响。</p>
+<p>首次获取时，图文不会自动勾选。想一起提取图文文案，选「只文案」或「视频+文案」，清除不需要的筛选后点「仅未下载」，再核对勾选数量。标有「时长待确认」的作品需要手动检查。</p>
+<p>也可以展开「对标账号分析」，筛选高赞或高收藏作品，点「导出选题练习表」。导出的 CSV 可用 Excel 打开。</p>
+</div></article>
+<article><span aria-hidden="true">06</span><div><h2>分清两种去重方式</h2>
+<p><strong>账号批量提取</strong>按本机记录、账号、作品和当前「保存内容」判断。已保存文案，再选「视频+文案」就只补视频。旧记录没注明类型时默认跳过。移动或删除文件后，保存记录仍可能存在。</p>
+<p>手动勾回或全选时，遇到已存内容会先询问。选<strong>「跳过已存」</strong>只补缺少的文件，全部已存时不会下载。选「重新提取」会另存一份。选「取消」不创建任务。</p>
+<p>「剩余」按本次获取的账号作品统计，包含未勾选或提取失败后仍缺文件的作品。类型不明的旧记录和「只视频」模式下的图文不计入。若提示「记录待保存」，请在退出前点「重试保存记录」。</p>
+<p><strong>快速提取</strong>可以一次粘贴多条链接，仅在这次清单内合并相同的完整网址。同一作品的短链、长链或不同参数可能各占一条，开始前请核对清单。</p>
+</div></article>
+<article><span aria-hidden="true">07</span><div><h2>按需调整文案和素材目录</h2>
+<p>无需绑定知识库也能转写。首次使用且未自定义时，默认文件夹在桌面。可点「更改目录」，或在「设置 → 高级设置 → 保存目录」调整。手动输入后按回车或离开输入框保存。</p>
+<p>需要自动归类时，在「设置 → 基础设置」点「一键绑定」，选择知识库根目录，在「本人账号」填写自己的抖音主页。按标准目录保存时，别人的单条链接进「灵感池」，整号作品进「拆解池 / 账号名 / 作品原文」，本人作品和本地转写进「个人语料 / 日常思考」。</p>
+<p>转写别人的本地文件，可在「语料归属」中选「灵感池」。「个人语料 / 朋友圈」只在本地存草稿，不会发到微信。自动模式优先用自定义目录，手动选归属会用已绑定知识库的标准目录。</p>
+<p>视频、音乐和分离音轨请选择知识库外的文件夹。保留视频时若外接盘离线，视频会改存到「影片 / 许鹏程工具包 / 保留视频」。</p>
+</div></article>
+<footer>仅供个人学习研究使用。请勿用于商业搬运、二次分发、批量盗用他人内容。<br><a href="https://github.com/xupengcheng708-ux/xugongzi-app/issues">反馈问题</a>时请隐藏账号、登录凭据、私人文件路径和素材内容。<br>© 2026 俗人金鳞</footer>
 </main></body></html>
